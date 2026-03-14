@@ -70,11 +70,5 @@ function submitForm() {
 
       <button class="primary-button" type="submit">添加任务</button>
     </form>
-
-    <div class="focus-card">
-      <span class="panel-kicker">Value</span>
-      <strong>这个版本能讲什么</strong>
-      <p>组件拆分、Pinia 状态管理、本地持久化、动效和可维护性设计都已经具备。</p>
-    </div>
   </aside>
 </template>
