@@ -1,0 +1,61 @@
+:root {
+  --bg-primary: #f4efe6;
+  --bg-secondary: #fbf8f2;
+  --surface: rgba(255, 252, 247, 0.82);
+  --surface-strong: #fffdf8;
+  --surface-muted: rgba(113, 94, 67, 0.08);
+  --line: rgba(92, 72, 47, 0.14);
+  --line-strong: rgba(92, 72, 47, 0.22);
+  --text-primary: #2f2419;
+  --text-secondary: #6e5b47;
+  --text-soft: #9a8774;
+  --accent: #c96f3b;
+  --accent-strong: #a65328;
+  --accent-soft: rgba(201, 111, 59, 0.14);
+  --success: #4d7c62;
+  --success-soft: rgba(77, 124, 98, 0.14);
+  --warning: #b65b3a;
+  --warning-soft: rgba(182, 91, 58, 0.16);
+  --shadow-lg: 0 30px 70px rgba(76, 52, 27, 0.12);
+  --shadow-md: 0 18px 40px rgba(76, 52, 27, 0.08);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text-primary);
+  background:
+    radial-gradient(circle at top left, rgba(214, 149, 93, 0.22), transparent 28%),
+    radial-gradient(circle at right 20%, rgba(102, 146, 120, 0.16), transparent 24%),
+    linear-gradient(180deg, #f6f1e8 0%, #efe6d8 100%);
+  font-family: 'Avenir Next', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
