@@ -1,32 +1,43 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
-import { STORAGE_KEY } from '@/utils/todoHelpers'
+import { useAuthStore } from '@/stores/authStore'
 import { useTodoStore } from '@/stores/todoStore'
+import { getTodoStorageKey } from '@/utils/todoHelpers'
+
+function createStorageMock() {
+  let storage = {}
+
+  return {
+    getItem(key) {
+      return Object.hasOwn(storage, key) ? storage[key] : null
+    },
+    setItem(key, value) {
+      storage[key] = String(value)
+    },
+    removeItem(key) {
+      delete storage[key]
+    },
+    clear() {
+      storage = {}
+    },
+  }
+}
 
 describe('todoStore', () => {
   beforeEach(() => {
-    let storage = {}
-
-    globalThis.localStorage = {
-      getItem(key) {
-        return Object.hasOwn(storage, key) ? storage[key] : null
-      },
-      setItem(key, value) {
-        storage[key] = String(value)
-      },
-      removeItem(key) {
-        delete storage[key]
-      },
-      clear() {
-        storage = {}
-      },
-    }
-
-    localStorage.clear()
+    globalThis.localStorage = createStorageMock()
     setActivePinia(createPinia())
+
+    const authStore = useAuthStore()
+    authStore.register({
+      name: 'Yang',
+      email: 'yang@example.com',
+      password: 'Demo1234',
+    })
   })
 
   it('adds a todo and persists it', () => {
+    const authStore = useAuthStore()
     const store = useTodoStore()
     const initialCount = store.totalCount
 
@@ -40,7 +51,7 @@ describe('todoStore', () => {
     expect(store.totalCount).toBe(initialCount + 1)
     expect(store.todos[0].title).toBe('编写项目 README')
 
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    const saved = JSON.parse(localStorage.getItem(getTodoStorageKey(authStore.currentUser.id)))
     expect(saved[0].title).toBe('编写项目 README')
   })
 

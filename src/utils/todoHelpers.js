@@ -53,21 +53,28 @@ export function createSeedTodos() {
   ]
 }
 
-export function loadTodos() {
-  const saved = localStorage.getItem(STORAGE_KEY)
+export function getTodoStorageKey(userId) {
+  return `${STORAGE_KEY}:${userId}`
+}
+
+export function loadTodos(userId) {
+  if (!userId) return []
+
+  const saved = localStorage.getItem(getTodoStorageKey(userId))
 
   if (!saved) return createSeedTodos()
 
   try {
     const parsed = JSON.parse(saved)
-    return Array.isArray(parsed) && parsed.length ? parsed : createSeedTodos()
+    return Array.isArray(parsed) ? parsed : createSeedTodos()
   } catch {
     return createSeedTodos()
   }
 }
 
-export function saveTodos(todos) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
+export function saveTodos(userId, todos) {
+  if (!userId) return
+  localStorage.setItem(getTodoStorageKey(userId), JSON.stringify(todos))
 }
 
 export function isOverdue(dateString) {

@@ -1,9 +1,19 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
+import { useAuthStore } from '@/stores/authStore'
 import { isOverdue, loadTodos, saveTodos } from '@/utils/todoHelpers'
 
 export const useTodoStore = defineStore('todo', () => {
-  const todos = ref(loadTodos())
+  const authStore = useAuthStore()
+  const todos = ref([])
+
+  watch(
+    () => authStore.currentUser?.id,
+    (userId) => {
+      todos.value = userId ? loadTodos(userId) : []
+    },
+    { immediate: true },
+  )
 
   const totalCount = computed(() => todos.value.length)
   const completedCount = computed(() => todos.value.filter((todo) => todo.completed).length)
@@ -16,8 +26,9 @@ export const useTodoStore = defineStore('todo', () => {
   )
 
   function persist(nextTodos) {
+    const userId = authStore.currentUser?.id
     todos.value = nextTodos
-    saveTodos(nextTodos)
+    saveTodos(userId, nextTodos)
   }
 
   function addTodo(payload) {
